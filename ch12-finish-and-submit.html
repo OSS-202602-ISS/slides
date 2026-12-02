@@ -433,6 +433,7 @@ table.map td, table.map th{font-size:.93rem;}
 .slide.dgs ul.lines{gap:.45em;}
 .slide ul.lines > li > b:first-child{color:var(--ink);}
 ol.do{margin:0; padding-left:1.4em;} ol.do > li{margin:.18rem 0;} ol.do > li::marker{font-weight:700; color:var(--accent-ink);}
+pre[data-kind="code"], pre[data-kind="out"], pre[data-kind="edit"]{white-space:pre-wrap; overflow-wrap:anywhere;}
 details.fullex{margin:.6rem 0 .2rem;} details.fullex > summary{cursor:pointer; font-weight:700; color:var(--accent-ink);} details.fullex[open] > summary{margin-bottom:.4rem;}
 @media print{ details.fullex > *{display:block;} }
 .callout .cbody{display:flex; flex-direction:column; gap:8px; flex:1; min-width:0;}
@@ -571,7 +572,7 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
       <p class="places-cap" data-step="2">Each box is one pull request. A branch that is <strong class="kw">not</strong> merged into <code>main</code> at the deadline does not count.</p>
       <ul class="lines">
         <li data-step="3"><b>Each member</b> — Each member needs <strong class="kw">one</strong> own feature pull request in <code>main</code>. The PM's plan pull request does not count for this.</li>
-        <li data-step="3"><b>Why</b> — Your merged pull request is your <strong class="kw">record</strong>. Without it, your individual coefficient is 0.8 (syllabus).</li>
+        <li data-step="3"><b>Why</b> — Your merged pull request is your <strong class="kw">record</strong>. Without it, your individual coefficient (the number that multiplies your share of the team score) is 0.8.</li>
         <li data-step="4"><b>No tag</b> — You do <strong class="kw">not</strong> need a release or a tag.</li>
         <li data-step="4"><b>Not finished today?</b> — Next week, the room is open at the same time. Your team works on its <strong class="kw">own</strong>, and the instructor answers questions. The exact dates are in the ecampus notice.</li>
       </ul>
@@ -608,7 +609,7 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
       </div>
       <p class="places-cap" data-step="2">Team of three: no Docs lane. The Input member writes <code>README.md</code> later (Lab PART 3). Team of two: one member does Input and Process, as two pull requests.</p>
       <ul class="lines">
-        <li data-step="3"><b><code>config.yaml</code></b> — The Output member changes line 2 (<code>title</code>). The Process member changes line 3 (<code>min_score</code>) <strong class="kw">later</strong>, on a new branch from the newest <code>main</code>. Why: two changes on lines next to each other make a conflict.</li>
+        <li data-step="3"><b><code>config.yaml</code></b> — The Output member changes line 2 (<code>title</code>). The Process member changes line 3 (<code>min_score</code>) in Lab PART 3, step 2, on a new branch from the newest <code>main</code>. Why: two changes on lines next to each other make a conflict.</li>
         <li data-step="4"><b>New library</b> — The member who <strong class="kw">imports</strong> it adds two lines in the same pull request: <code>tabulate==0.10.0</code> in <code>requirements.txt</code>, and one row in <code>THIRD_PARTY.md</code>.</li>
       </ul>
     </article>
@@ -641,7 +642,7 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
       </div>
       <p class="places-cap" data-step="2">Top: two columns get new names. Bottom: a low number is the problem, so the new column stores the <strong class="kw">missing</strong> part.</p>
       <ul class="lines">
-        <li data-step="3"><b>Score</b> — Choose the <strong class="kw">one</strong> number that grows when a row needs attention. The tool keeps the rows with <code style="white-space:nowrap">score &gt;= min_score</code> (<code>&gt;=</code> means "greater than or equal to").</li>
+        <li data-step="3"><b>Score</b> — One number for each row. A <strong class="kw">bigger</strong> number means a bigger problem. No such column? Add a new column <code>score</code>. The tool keeps the rows with <code style="white-space:nowrap">score &gt;= min_score</code> (<code>&gt;=</code> means "greater than or equal to").</li>
         <li data-step="4"><b>Other columns</b> — Keep them. They go into the Excel file <strong class="kw">too</strong>.</li>
         <li data-step="4"><b>Your own rule</b> — A rule on text or dates, for example <code style="white-space:nowrap">status == "borrowed"</code>, is <strong class="kw">Track B</strong>: optional, and not part of the grade.</li>
       </ul>
@@ -666,7 +667,7 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
         <li data-step="3"><b>A test</b> — A test is a small program. It <strong class="kw">checks</strong> one function with fixed data. The tests are in <code>tests/test_process.py</code>.</li>
         <li data-step="3"><b>Goal</b> — <code>python -m pytest</code> shows <strong class="kf go">3 passed</strong>. Then both blanks are done.</li>
         <li data-step="4"><b>In your own words</b> — In the pull request, the Process member writes one sentence for <strong class="kw">each</strong> blank: what the code does.</li>
-        <li data-step="4"><b>Why first</b> — The other files already work. They <strong class="kw">wait</strong> for these two functions.</li>
+        <li data-step="4"><b>Why</b> — <code>python -m src.main</code> shows <strong class="kw">no</strong> table until these two functions are filled.</li>
       </ul>
     </article>
 
@@ -703,7 +704,11 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
         </table>
       </div>
       <ul class="lines">
-        <li data-step="4"><b>No reviewer here?</b> — Your pair is not here, or busy? Ask <strong class="kw">another</strong> teammate who is here. Nobody in your team can review? Write a comment on your pull request: <code>Review request: instructor</code>. This is the only case where the instructor reviews.</li>
+        <li data-step="4"><b>No reviewer here?</b>
+          <ol class="todo">
+            <li>Your pair is not here, or busy? Ask <strong class="kw">another</strong> teammate who is here.</li>
+            <li>Nobody in your team can review? Write a comment on your pull request: <code>Review request: instructor</code>. This is the only case where the instructor reviews.</li>
+          </ol></li>
       </ul>
     </article>
 
@@ -736,7 +741,12 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
       <p class="eyebrow">Before you switch tabs</p>
       <h2>Where your team starts today</h2>
       <div class="rule"></div>
-      <p class="lead" data-step="1">Open <code>docs/project-plan.md</code> in <code>main</code> on GitHub. Does it still show <code style="white-space:nowrap">&lt;project name&gt;</code>? Then your team does <strong class="kf go">PLAN FIRST</strong>.</p>
+      <p class="lead" data-step="1">Does your team do <strong class="kf go">PLAN FIRST</strong>? Check it:</p>
+      <ol class="todo" data-step="1">
+        <li>Open your team repository on GitHub.</li>
+        <li>Click <code>docs</code>, then <code>project-plan.md</code>.</li>
+        <li>Does it still show <code style="white-space:nowrap">&lt;project name&gt;</code>? Then your team does PLAN FIRST.</li>
+      </ol>
       <div class="scroll-x" data-step="2">
         <table class="map">
           <thead><tr><th>Your team</th><th>Lab order</th></tr></thead>
@@ -772,7 +782,12 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
     <div class="doc-head">
       <p class="eyebrow">Lab · 110 min · Step by step</p>
       <h2>Finish your project: one feature per member, then the final files</h2>
-      <p>Sit with your team. Do the parts in order. Some steps are for one member only. The step title then says who, for example <span class="who">Process</span> or <span class="who rev">Reviewer</span>. Each part ends with a <b>Done when</b> line. Check that line before you go on. This PC is shared, so your work is saved only when you push it to GitHub.</p>
+      <ol class="do">
+        <li>Sit with your team.</li>
+        <li>Do the parts in order.</li>
+        <li>At the end of each part, check the <b>Done when</b> line before you go on.</li>
+      </ol>
+      <p>Some steps are for one member only. The step title then says who, for example <span class="who">Process</span> or <span class="who rev">Reviewer</span>. This PC is shared, so your work is saved only when you push it to GitHub.</p>
       <div class="legend">
         <span><b>Do</b> what to do</span>
         <span><b>Copy</b> type or paste this</span>
@@ -781,14 +796,30 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
       </div>
       <div class="callout">
         <span class="mk">AI, same as always</span>
-        <p>When you ask AI, do four things: 1. <b>Paste the error exactly.</b> 2. Add one line: what you wanted. 3. <b>Ask why</b> the fix works. 4. Explain the fixed code yourself. Use AI to understand. But do not let AI write your work.</p>
+        <div class="cbody">
+          <p>When you ask AI:</p>
+          <ol class="do">
+            <li><b>Paste the error exactly.</b></li>
+            <li>Add one line: what you wanted.</li>
+            <li><b>Ask why</b> the fix works.</li>
+            <li>Explain the fixed code yourself.</li>
+          </ol>
+          <p>Use AI to understand. But do not let AI write your work.</p>
+        </div>
       </div>
       <div class="callout warn">
         <span class="mk">Start here: which path?</span>
         <div class="cbody">
-          <p>Open your team repository on GitHub. Change <code>c</code> to your team letter. Then click <code>docs</code> &rsaquo; <code>project-plan.md</code>.</p>
+          <ol class="do">
+            <li>Copy the link below.</li>
+            <li>Change <code>c</code> to your team letter (see <a href="https://github.com/OSS-202602-ISS/course-notice/blob/main/pod-chart.md" target="_blank" rel="noopener">pod-chart.md</a>).</li>
+            <li>Open it.</li>
+            <li>Click <code>docs</code>.</li>
+            <li>Click <code>project-plan.md</code>.</li>
+            <li>Look at sections 1 to 4. Do you see text in <code>&lt; &gt;</code>, for example <code>&lt;project name&gt;</code>?</li>
+          </ol>
           <pre data-kind="url"><code>https://github.com/OSS-202602-ISS/team-c-project</code></pre>
-          <p>Does section 1 still show <code>&lt;project name&gt;</code>, or another text in <code>&lt; &gt;</code> in sections 1 to 4? Then your team has <b>no plan in <code>main</code></b> yet. Your order: PART 0 &rarr; <a href="#planfirst">PLAN FIRST</a> &rarr; PART 1 &rarr; PART 2 &rarr; PART 3 &rarr; PART 4. Every other team: PART 0 &rarr; PART 1 &rarr; PART 2 &rarr; PART 3 &rarr; PART 4.</p>
+          <p><b>Yes:</b> your team has no plan in <code>main</code> yet. Your order: PART 0 &rarr; <a href="#planfirst">PLAN FIRST</a> &rarr; PART 1 &rarr; PART 2 &rarr; PART 3 &rarr; PART 4.<br><b>No:</b> PART 0 &rarr; PART 1 &rarr; PART 2 &rarr; PART 3 &rarr; PART 4.</p>
         </div>
       </div>
     </div>
@@ -796,7 +827,11 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
     <!-- PART 0 -->
     <div class="step">
       <div class="step-head" id="part0"><span class="step-no">PART 0</span><h3>Shared PC start, then the newest main</h3><span class="budget">15 min</span></div>
-      <p class="goal">Every member does PART 0 on their own PC. All students use the same Windows account on this PC. So steps 1 and 2 make sure that GitHub shows your work under your name. Work only in <code>D:\oss\&lt;your ID&gt;\</code>.</p>
+      <ol class="do goal">
+        <li>Every member does PART 0 on their own PC.</li>
+        <li>Work only in <code>D:\oss\&lt;your ID&gt;\</code>.</li>
+      </ol>
+      <p class="goal">Why steps 1 and 2: all students use the same Windows account on this PC. These steps make sure that GitHub shows your work under your name.</p>
 
       <div class="s4">
         <h4>1. Sign in to GitHub</h4>
@@ -810,7 +845,7 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
 
       <div class="s4">
         <h4>2. Open a cmd terminal. Check for an old Git login</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>In VS Code: <b>File &rsaquo; Open Folder…</b> &rarr; <code>D:\oss\&lt;your ID&gt;</code> &rarr; <b>Select Folder</b>.</li><li><b>Terminal &rsaquo; New Terminal</b>.</li><li>In the terminal, find a saved GitHub login.</li></ol></div>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>In VS Code: <b>File &rsaquo; Open Folder…</b> &rarr; <code>D:\oss\&lt;your ID&gt;</code> &rarr; <b>Select Folder</b>.</li><li><b>Terminal &rsaquo; New Terminal</b>.</li><li>Type the line below. It looks for a saved GitHub login.</li></ol></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="cmd"><code>cmdkey /list | findstr github</code></pre></div>
         <span class="k see">You should see</span><div class="v">No lines. The prompt appears again. The prompt ends with <code style="white-space:nowrap">D:\oss\&lt;your ID&gt;&gt;</code>. There is no <code>PS</code> at the start of the prompt.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
@@ -818,7 +853,7 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
           <li>The prompt ends with <code>$</code>, or you see <code>MINGW64</code>? This is Git Bash. Type <code class="cmd" style="white-space:nowrap">cmd</code> and press Enter. Then type the command again.</li>
           <li>You see a line like <code>Target: LegacyGeneric:target=git:https://github.com</code>? Another person's login is saved. Delete it:
 <pre data-kind="cmd"><code>cmdkey /delete:git:https://github.com</code></pre></li>
-          <li>There is no folder <code>D:\oss\&lt;your ID&gt;</code>? Type <code class="cmd" style="white-space:nowrap">mkdir D:\oss\&lt;your ID&gt;</code>. Then open it in VS Code.</li>
+          <li>There is no folder <code>D:\oss\&lt;your ID&gt;</code>? In the <b>Open Folder</b> window, go to <code>D:\oss</code>. Right-click &rsaquo; <b>New</b> &rsaquo; <b>Folder</b>. Type your ID. Select it.</li>
         </ul></div>
       </div>
 
@@ -831,7 +866,12 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
           <li><code>The system cannot find the path specified.</code>? Your team repository is not on this PC yet. Clone it with the five lines in the box below. Then go on with step 4.</li>
         </ul>
         <details class="fullex"><summary>Clone your team repository: five lines</summary>
-          <p class="lbl">Change <code>c</code> in lines 2 and 3 to your team letter. In line 4, write your GitHub username. In line 5, write your noreply e-mail.</p>
+          <ol class="do">
+            <li>In lines 2 and 3, change <code>c</code> to your team letter.</li>
+            <li>In line 4, write your GitHub username.</li>
+            <li>In line 5, write your noreply e-mail.</li>
+            <li>Type the lines one by one. Press Enter after each line.</li>
+          </ol>
 <pre data-kind="cmd"><code>set ORG=https://github.com/OSS-202602-ISS
 git clone %ORG%/team-c-project.git
 cd team-c-project
@@ -853,6 +893,7 @@ pip install -r requirements.txt</code></pre>
         <span class="k see">You should see</span><div class="v">After line 1, the prompt starts with <code>(.venv)</code>. After line 2: <code>Switched to branch 'main'</code> or <code>Already on 'main'</code>. After line 3: <code>Already up to date.</code>, or a list of changed files. After line 4: many lines with <code>Requirement already satisfied</code>, or a last line that starts with <code>Successfully installed</code>.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
           <li>Line 1 says <code>The system cannot find the path specified.</code>? This PC has no <code>.venv</code> for your repository. Type <code class="cmd" style="white-space:nowrap">python -m venv .venv</code>. Then type all four lines again.</li>
+          <li><code>git switch main</code> says your local changes would be overwritten? Type <code class="cmd" style="white-space:nowrap">git stash</code>. Then type <code class="cmd" style="white-space:nowrap">git switch main</code> again.</li>
           <li><code>fatal: Need to specify how to reconcile divergent branches.</code>? Type <code class="cmd" style="white-space:nowrap">git config pull.rebase false</code> (no <code>--global</code>). Then type <code class="cmd" style="white-space:nowrap">git pull --no-edit</code> again.</li>
           <li>The prompt starts with <code>PS</code>? Type <code class="cmd" style="white-space:nowrap">cmd</code> and press Enter. Then type the lines again.</li>
           <li>The first line of the install is <code>Defaulting to user installation because normal site-packages is not writeable</code>? <code>.venv</code> is not active. Type line 1 again. Then type line 4 again.</li>
@@ -864,17 +905,24 @@ pip install -r requirements.txt</code></pre>
     <!-- PLAN FIRST -->
     <div class="step">
       <div class="step-head" id="planfirst"><span class="step-no">PLAN FIRST</span><h3>Only if your plan is not in main yet</h3><span class="budget">20 min</span></div>
-      <p class="goal">Only for teams that found <code>&lt;project name&gt;</code> in "Start here" above. The PM does steps 1 to 3 on the PM's PC. The other members start <a href="#part1">PART 1</a> now. One reviewer comes back for step 4. This is Chapter 11, Lab PART 1, in short. Your plan pull request is already open? Go to step 4. Your PM is not here today? Choose another member as PM for today.</p>
+      <ol class="do goal">
+        <li>Only for teams that answered <b>Yes</b> in "Start here" above.</li>
+        <li>No PM yet? Choose one now.</li>
+        <li>The PM does steps 1 to 3 on the PM's PC.</li>
+        <li>The other members start <a href="#part1">PART 1</a> now.</li>
+        <li>One teammate does step 4 when the PM asks.</li>
+        <li>Your plan pull request is already open? Go to step 4.</li>
+      </ol>
 
       <div class="s4">
         <h4><span class="who">PM</span> 1. Go to a plan branch</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Check the prompt: it starts with <code>(.venv)</code> and ends with <code>\team-c-project&gt;</code>.</li><li>Make a branch for the plan and go to it. Change <code>ada</code> to your first name, in small letters.</li></ol></div>
-        <span class="k">Copy</span><div class="v"><pre data-kind="cmd"><code>git switch -c feature/ada-plan</code></pre>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>First open the branch list of your team repository (the address below). Is a plan branch there, for example <code>feature/ada-plan</code>? Then type <code class="cmd" style="white-space:nowrap">git switch &lt;that branch name&gt;</code> (without <code>-c</code>) and go to step 2.</li><li>No plan branch? Check the prompt: it starts with <code>(.venv)</code> and ends with <code>\team-c-project&gt;</code>.</li><li>Make a branch for the plan and go to it. Change <code>ada</code> to your first name, in small letters.</li></ol></div>
+        <span class="k">Copy</span><div class="v"><pre data-kind="url"><code>https://github.com/OSS-202602-ISS/team-c-project/branches</code></pre>
+<pre data-kind="cmd"><code>git switch -c feature/ada-plan</code></pre>
           <p class="why">Why a branch: <code>main</code> is protected. GitHub rejects a direct push to <code>main</code>.</p></div>
-        <span class="k see">You should see</span><div class="v"><pre data-kind="out"><code>Switched to a new branch 'feature/ada-plan'</code></pre></div>
+        <span class="k see">You should see</span><div class="v"><pre data-kind="out"><code>Switched to a new branch 'feature/ada-plan'</code></pre>For a branch from GitHub: <code>Switched to a new branch</code> after a line <code>set up to track 'origin/feature/ada-plan'</code>.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
-          <li><code>fatal: a branch named 'feature/ada-plan' already exists</code>? You made it in Chapter 11. Type <code class="cmd" style="white-space:nowrap">git switch feature/ada-plan</code> (without <code>-c</code>). Then type <code class="cmd" style="white-space:nowrap">git pull --no-edit</code>.</li>
-          <li>Your plan branch is on GitHub from another PC? Type <code class="cmd" style="white-space:nowrap">git switch feature/ada-plan</code> (with your branch name, without <code>-c</code>). Git gets it from GitHub.</li>
+          <li><code>fatal: a branch named 'feature/ada-plan' already exists</code>? Type <code class="cmd" style="white-space:nowrap">git switch feature/ada-plan</code> (without <code>-c</code>).</li>
         </ul></div>
       </div>
 
@@ -898,7 +946,7 @@ pip install -r requirements.txt</code></pre>
 
 | **Input** | data/servers.csv (name, score = CPU %, status) |
 | **Processing step** | keep the servers with score (CPU %) &gt;= min_score |
-| **Output** | a table on the screen and result.xlsx |
+| **Output** | a table on the screen and results.xlsx |
 
 ## 3. Open source we plan to use
 
@@ -911,7 +959,7 @@ pip install -r requirements.txt</code></pre>
 | Developer | @ada-lee |
 | Documentation | @ming-tran |
 | Reviewer | @sam-rai |</code></pre>
-          <p>Only the changed lines are shown. Keep the other lines of the file, and keep every <code>|</code>. A line with <code>/</code> between words and <code>(keep one)</code>? Keep one choice. Delete the others and the words <code>(keep one)</code>.</p></details></div>
+          <p>Only the changed lines are shown.</p><ol class="do"><li>Keep the other lines of the file, and keep every <code>|</code>.</li><li>Category, Track and "On the whitelist?" show choices with <code>/</code> between them. Keep one choice.</li><li>Delete the other choices and the words <code>(keep one)</code>.</li></ol></details></div>
         <span class="k see">You should see</span><div class="v">Sections 1 to 4 have no <code>\&lt;</code> left. To find what is left, press <kbd>Ctrl + F</kbd> and type <code>\&lt;</code>.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
           <li>Your team has no <code>[Team plan]</code> issue? Write the plan together, directly into the file.</li>
@@ -937,12 +985,12 @@ git push -u origin feature/ada-plan</code></pre>
 
       <div class="s4">
         <h4><span class="who rev">Reviewer</span> <span class="who">PM</span> 4. Approve, then merge</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li><b>The reviewer</b>: open the pull request &rsaquo; <b>Files changed</b>.</li><li>Compare <code>docs/project-plan.md</code> with the <code>[Team plan]</code> issue.</li><li>Click <b>Review changes</b>. Write one sentence. Choose <b>Approve</b>. Click <b>Submit review</b>.</li><li><b>Then the PM</b>: click <b>Merge pull request</b> &rsaquo; <b>Confirm merge</b>.</li></ol></div>
+        <span class="k">Do</span><div class="v"><ol class="do"><li><b>The reviewer</b>: open the pull request &rsaquo; <b>Files changed</b>.</li><li>Compare <code>docs/project-plan.md</code> with the <code>[Team plan]</code> issue.</li><li>Click <b>Review changes</b>.</li><li>Write one sentence.</li><li>Choose <b>Approve</b>. Click <b>Submit review</b>.</li><li><b>Then the PM</b>: click <b>Merge pull request</b>.</li><li>Click <b>Confirm merge</b>.</li></ol></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="edit"><code>I compared sections 1 to 4 with our [Team plan] issue. They match.</code></pre></div>
-        <span class="k see">You should see</span><div class="v">A purple <b>Merged</b> label. <b>Code</b> &rsaquo; <code>docs</code> &rsaquo; <code>project-plan.md</code> shows your plan. Do not click <b>Delete branch</b>.</div>
+        <span class="k see">You should see</span><div class="v">A purple <b>Merged</b> label. <b>Code</b> &rsaquo; <code>docs</code> &rsaquo; <code>project-plan.md</code> shows your plan. Do not click <b>Delete branch</b>. Why: PART 4 checks that your branch is still on GitHub.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
           <li><b>Merge pull request</b> is grey? There is no approval yet. Wait for the reviewer.</li>
-          <li>Your pair is not here, or busy? Ask another teammate who is here. Nobody in your team can review? Write a comment on your pull request: <code>Review request: instructor</code>. This is the only case where the instructor reviews.</li>
+          <li>Your reviewer is not here, or busy? Ask another teammate who is here. Nobody in your team can review? Write a comment on the pull request: <code>Review request: instructor</code>. This is the only case where the instructor reviews.</li>
         </ul></div>
       </div>
       <p class="done"><b>Done when</b> plan pull request merged · one approval · docs/project-plan.md in main has no \&lt; in sections 1 to 4</p>
@@ -951,43 +999,55 @@ git push -u origin feature/ada-plan</code></pre>
     <!-- PART 1 -->
     <div class="step">
       <div class="step-head" id="part1"><span class="step-no">PART 1</span><h3>Your feature on your branch</h3><span class="budget">35 min</span></div>
-      <p class="goal">Every member does PART 1 on their own PC, for their own issue. Each member changes different files (slide 3). So the pull requests do not conflict.</p>
+      <ol class="do goal">
+        <li>Every member does PART 1 on their own PC.</li>
+        <li>Each member works on their own issue.</li>
+      </ol>
+      <p class="goal">Each member changes different files (slide 3). So the pull requests do not conflict.</p>
       <div class="scroll-x">
         <table class="map">
           <thead><tr><th>Your issue</th><th>Files you change</th><th>Team of 4</th><th>Team of 3</th><th>Team of 2</th></tr></thead>
           <tbody>
-            <tr><td>Input</td><td><code>data/&lt;your file&gt;.csv</code>, <code>src/main.py</code> line 25</td><td>1</td><td>1</td><td>member X, first</td></tr>
-            <tr><td>Process</td><td><code>src/process.py</code></td><td>1</td><td>1</td><td>member X, second</td></tr>
-            <tr><td>Output</td><td><code>src/io_utils.py</code>, <code>config.yaml</code> line 2 (+ library lines)</td><td>1</td><td>1</td><td>member Y</td></tr>
-            <tr><td>Docs</td><td><code>README.md</code>, <code>requirements.txt</code>, <code>THIRD_PARTY.md</code></td><td>1</td><td colspan="2">later, in PART 3, step 4</td></tr>
+            <tr><td>Input</td><td><code>data/&lt;your file&gt;.csv</code>, <code>src/main.py</code> line 25</td><td>one member</td><td>one member</td><td>X (first pull request)</td></tr>
+            <tr><td>Process</td><td><code>src/process.py</code></td><td>one member</td><td>one member</td><td>X (second pull request)</td></tr>
+            <tr><td>Output</td><td><code>src/io_utils.py</code>, <code>config.yaml</code> line 2 (+ <code>requirements.txt</code> and <code>THIRD_PARTY.md</code> for a new library)</td><td>one member</td><td>one member</td><td>Y</td></tr>
+            <tr><td>Docs</td><td><code>README.md</code>, <code>requirements.txt</code>, <code>THIRD_PARTY.md</code></td><td>one member</td><td colspan="2">later, in PART 3, step 4</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="goal"><b>No issues yet?</b> Share the rows now: PM &rarr; Input, Developer &rarr; Process, Reviewer &rarr; Output, Documentation &rarr; Docs. Team of three: no Docs.</p>
+      <p class="goal"><b>No issues yet?</b> Each member takes one row: the PM takes Input, the Developer takes Process, the Reviewer takes Output, the Documentation member takes Docs. Team of three: no Docs. Team of two: choose who is X and who is Y.</p>
       <div class="callout">
         <span class="mk">A member is not here?</span>
-        <p>Leave their issue for them. Their own pull request counts for them, so they finish it before the deadline. <b>Only if the Process member is not here:</b> the PM fills the two blanks today on a branch <code>feature/&lt;PM name&gt;-blanks</code>, because the whole team waits for the blanks. The Process member then writes the final docs in PART 3, step 4. Team of two: member X makes the Input pull request first. Then X does step 1 again with <code>git switch main</code> and a second branch for Process. The Output member is not here? Their pull request can show a conflict in <code>config.yaml</code> later. They show it to the instructor.</p>
+        <div class="cbody">
+          <ol class="do">
+            <li><b>Any member:</b> leave their issue for them. Their own pull request counts for them. They finish it before the deadline.</li>
+            <li><b>The Process member:</b> the whole team waits for the blanks. So the PM fills the two blanks today, on a branch <code>feature/&lt;PM name&gt;-blanks</code>.</li>
+            <li><b>The Output member:</b> their pull request can show a conflict in <code>config.yaml</code> later. They show it to the instructor.</li>
+          </ol>
+        </div>
       </div>
 
       <div class="s4">
         <h4>1. Your issue and your branch</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Open the <b>Issues</b> tab of your team repository.</li><li>Find the issue with your avatar. Remember its number, for example <code>#999</code>.</li><li>In cmd, go to your branch from Chapter 11. Use your own branch name.</li><li>Get the GitHub copy of your branch.</li></ol></div>
-        <span class="k">Copy</span><div class="v"><pre data-kind="cmd"><code>git switch feature/ada-sample-data
-git pull --no-edit</code></pre></div>
-        <span class="k see">You should see</span><div class="v"><pre data-kind="out"><code>Switched to branch 'feature/ada-sample-data'</code></pre>(or <code>Switched to a new branch</code>, after a line <code>set up to track 'origin/feature/ada-sample-data'</code>). After line 2: <code>Already up to date.</code></div>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>Open the <b>Issues</b> tab of your team repository.</li><li>Find the issue with your avatar. Remember its number, for example <code>#999</code>.</li><li>In cmd, go to <code>main</code> and get the newest <code>main</code> (lines 1 and 2).</li><li>Go to your branch from Chapter 11 (line 3). Use your own branch name.</li></ol></div>
+        <span class="k">Copy</span><div class="v"><pre data-kind="cmd"><code>git switch main
+git pull --no-edit
+git switch feature/ada-sample-data</code></pre></div>
+        <span class="k see">You should see</span><div class="v"><pre data-kind="out"><code>Switched to branch 'feature/ada-sample-data'</code></pre>(or <code>Switched to a new branch</code>, after a line <code>set up to track 'origin/feature/ada-sample-data'</code>).</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
+          <li><code>Your branch is behind 'origin/feature/...'</code>? Type <code class="cmd" style="white-space:nowrap">git pull --no-edit</code>. It gets the GitHub copy of your branch.</li>
           <li><code>fatal: invalid reference: feature/...</code>? The name is wrong. Type <code class="cmd" style="white-space:nowrap">git branch -a</code>. Find your branch, for example <code>remotes/origin/feature/ada-sample-data</code>. Type <code class="cmd" style="white-space:nowrap">git switch</code> with the part after <code>remotes/origin/</code>.</li>
-          <li>You have no branch yet? You are on <code>main</code> after PART 0. Make your branch: <code class="cmd" style="white-space:nowrap">git switch -c feature/&lt;name&gt;-&lt;task&gt;</code>, for example <code>feature/ada-sample-data</code>. Skip line 2.</li>
-          <li>You have no issue yet? Open it now: <b>Issues</b> &rsaquo; <b>New issue</b> &rsaquo; <b>Task</b>. Title, for example <code>[Task] Input: our sample servers.csv</code>. Write under each heading. <b>Assignees</b>: you. Click <b>Create</b>.</li>
-          <li>Your pull request for this task is already open? Go to PART 2, step 2: ask your pair to review it.</li>
+          <li>You have no issue yet? Open it now: <b>Issues</b> &rsaquo; <b>New issue</b> &rsaquo; <b>Task</b>. Title, for example <code>[Task] Input: our sample servers.csv</code>. Write one sentence under <b>What needs to be done</b>. Leave the other headings. <b>Assignees</b>: you. Click <b>Create</b>.</li>
+          <li>You have no branch yet? You are on <code>main</code> after line 2. Make your branch: <code class="cmd" style="white-space:nowrap">git switch -c feature/&lt;name&gt;-&lt;task&gt;</code>, for example <code>feature/ada-sample-data</code>.</li>
           <li>No avatar on any issue? Open your issue. Click <b>Assignees</b> and choose yourself.</li>
-          <li>Your task is already merged in <code>main</code> (Chapter 11 or before)? Your own pull request is done. Help a teammate. Then go to PART 2, step 2.</li>
+          <li>Your pull request for this task is already open? Open it. On the right side, click <b>Reviewers</b> and choose your reviewer. Then go to PART 2, step 3.</li>
+          <li>Your task is already merged in <code>main</code>? Look at the box for your issue in step 2. Is every change of that box in <code>main</code>? Then help a teammate. If not: type <code class="cmd" style="white-space:nowrap">git switch main</code>, then <code class="cmd" style="white-space:nowrap">git switch -c feature/&lt;name&gt;-&lt;task&gt;-2</code>, and do the change today.</li>
         </ul></div>
       </div>
 
       <div class="s4">
         <h4>2. Make your change</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Find your issue (Input, Process, Output or Docs) below.</li><li>Do only the change for your issue.</li><li>Use made-up data only: no real names and no personal data.</li><li>Save with <kbd>Ctrl + S</kbd>.</li></ol></div>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>Find the box for your issue below: Input, Process, Output or Docs.</li><li>Do only the change for your issue.</li><li>Use made-up data only: no real names and no personal data.</li><li>Save with <kbd>Ctrl + S</kbd>.</li></ol></div>
         <span class="k">Copy</span><div class="v">
 
           <p class="opt"><span class="who">Input</span> your CSV with name and score</p>
@@ -996,6 +1056,7 @@ git pull --no-edit</code></pre></div>
 <pre data-kind="code"><code>name,cpu,status</code></pre>
           <p class="lbl">Change it so that it has <code>name</code> and <code>score</code>, in small letters, with no spaces:</p>
 <pre data-kind="code"><code>name,score,status</code></pre>
+          <p>No number column yet?</p><ol class="do"><li>Add <code>,score</code> at the end of line 1.</li><li>Add a comma and a number at the end of every other line.</li></ol>
           <p class="lbl">The <code>score</code> column has only numbers: no <code>%</code> and no words. Write 5 or more rows of made-up data. For example:</p>
 <pre data-kind="file"><code>name,score,status
 web-01,35,ok
@@ -1034,9 +1095,9 @@ db-02,74,ok</code></pre>
 <pre data-kind="code"><code>    raise NotImplementedError(
         "filter_records() is blank 1 of 2 - implement it in src/process.py"
     )</code></pre>
-          <p class="lbl">Change the three lines to one line. Replace <code>...</code> with the condition from the docstring: <code>"score"</code> is greater than or equal to <code>min_score</code>.</p>
+          <ol class="do"><li>Change the three lines to the one line below.</li><li>Replace <code>...</code> with the condition from the docstring: <code>"score"</code> is greater than or equal to <code>min_score</code>.</li></ol>
 <pre data-kind="code"><code>    return [r for r in records if ...]</code></pre>
-          <p class="lbl">c) Find blank 2 (<code>blank 2 of 2</code>). Change its three <code>raise</code> lines to your code. Start with the empty list, as the docstring says:</p>
+          <p class="lbl">c) Find blank 2 (<code>blank 2 of 2</code>). Change its three <code>raise</code> lines to your code. First, write these two lines for an empty list (the docstring is the text between <code>"""</code> and <code>"""</code>):</p>
 <pre data-kind="code"><code>    if not records:
         return {"count": 0, "highest": None, "average": 0.0}
     ...</code></pre>
@@ -1060,7 +1121,7 @@ db-02,74,ok</code></pre>
 <pre data-kind="code"><code>    table.add_column("Server")
     table.add_column("CPU %", justify="right")</code></pre>
           <p class="why">Why: the table shows your topic. The data still comes from <code>record["name"]</code> and <code>record["score"]</code>, so do not change those.</p>
-          <p>Then open <code>config.yaml</code>. Line 2 still shows <code>"Server Check Results"</code>? Change only the words in quotes to your title, for example <code>title: "Busy Servers"</code>.</p>
+          <ol class="do"><li>Open <code>config.yaml</code>.</li><li>Line 2 still shows <code>"Server Check Results"</code>? Change only the words in quotes to your title, for example <code>title: "Busy Servers"</code>.</li></ol>
           <details class="fullex"><summary>Your plan uses tabulate or prettytable? Four more changes</summary>
             <p class="lbl">1. At the top of <code>src/io_utils.py</code>, under the line <code>from rich.table import Table</code>, add this new line:</p>
 <pre data-kind="code"><code>from tabulate import tabulate</code></pre>
@@ -1082,7 +1143,15 @@ db-02,74,ok</code></pre>
             <p class="lbl">Then install from the file, not one library alone:</p>
 <pre data-kind="cmd"><code>pip install -r requirements.txt</code></pre>
             <p>The last line: <code>Successfully installed tabulate-0.10.0</code>. Why: a teammate who installs from <code>requirements.txt</code> gets the same library. <code>==</code> pins (fixes) the version.</p>
-            <p class="lbl"><b>A second table with prettytable?</b> Add <code>from prettytable import PrettyTable</code> under the tabulate line. Add this new function under <code>render_table()</code>:</p>
+            <p class="lbl"><b>A second table with prettytable?</b></p>
+            <ol class="do">
+              <li>At the top of <code>src/io_utils.py</code>, under the line <code>from tabulate import tabulate</code>, add <code>from prettytable import PrettyTable</code>.</li>
+              <li>Add the new function below under <code>render_table()</code>.</li>
+              <li>In <code>src/main.py</code>, under the line <code>io_utils.render_table(kept, ...)</code> (line 52), add the new line below, with 4 spaces in front.</li>
+              <li>Add <code>prettytable==3.19.0</code> as a new last line of <code>requirements.txt</code>.</li>
+              <li>In <code>THIRD_PARTY.md</code>, add the new row below under the tabulate row.</li>
+              <li>Type <code class="cmd" style="white-space:nowrap">pip install -r requirements.txt</code>.</li>
+            </ol>
 <pre data-kind="code"><code>def render_pretty(records: list[dict], title: str) -&gt; None:
     """Print the records again, with prettytable."""
     table = PrettyTable()
@@ -1091,11 +1160,9 @@ db-02,74,ok</code></pre>
     for r in records:
         table.add_row([r["name"], r["score"]])
     print(table)</code></pre>
-            <p class="lbl">In <code>src/main.py</code>, under the line <code>io_utils.render_table(kept, ...)</code> (line 52), add this new line with 4 spaces in front:</p>
 <pre data-kind="code"><code>    io_utils.render_pretty(kept, title=config.get("title", "Results"))</code></pre>
-            <p class="lbl">Add <code>prettytable==3.19.0</code> as a new last line of <code>requirements.txt</code>. In <code>THIRD_PARTY.md</code>, add this new row under the tabulate row:</p>
 <pre data-kind="code"><code>| prettytable | 3.19.0 | BSD-3-Clause | Printing the second table |</code></pre>
-            <p>After <code class="cmd" style="white-space:nowrap">pip install -r requirements.txt</code>, the last line names <code>prettytable-3.19.0</code> and <code>wcwidth-0.9.5</code> (a library that prettytable needs).</p>
+            <p>After the install, the last line names <code>prettytable-3.19.0</code> and <code>wcwidth-0.9.5</code> (a library that prettytable needs).</p>
           </details>
 
           <p class="opt"><span class="who">Docs</span> team of four: <code>README.md</code>, <code>requirements.txt</code>, <code>THIRD_PARTY.md</code></p>
@@ -1110,7 +1177,11 @@ a table of the busy servers, and results.xlsx with --excel</code></pre>
           <p class="lbl">b) Open <code>requirements.txt</code>. Delete this whole line (line 7):</p>
 <pre data-kind="code"><code>requests==2.34.2</code></pre>
           <p class="why">Why: no team tool uses <code>requests</code>. Line 3 of the file says: remove it if yours does not. A library in <code>requirements.txt</code> also needs a row in <code>THIRD_PARTY.md</code>.</p>
-          <p><b>c)</b> Open <code>THIRD_PARTY.md</code>. Does your plan add tabulate or prettytable? Then leave the row <code>| \&lt;add yours\&gt; | | | |</code>: the Output member changes it. No new library? Delete this whole row.</p>
+          <p class="lbl">c) Open <code>THIRD_PARTY.md</code>. Find the row <code>| \&lt;add yours\&gt; | | | |</code>.</p>
+          <ol class="do">
+            <li>Your plan adds tabulate or prettytable? Leave the row. The Output member changes it.</li>
+            <li>No new library? Delete this whole row.</li>
+          </ol>
         </div>
         <span class="k see">You should see</span><div class="v">Your change in the file. The tab of the file in VS Code shows no dot, because the file is saved. <b>Process</b>: <code>python -m pytest</code> shows <pre data-kind="out"><code>==== 3 passed in 0.03s ====</code></pre>Your line has more <code>=</code> signs, and your time can be different.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
@@ -1123,7 +1194,7 @@ a table of the busy servers, and results.xlsx with --excel</code></pre>
 
       <div class="s4">
         <h4>3. Commit and push your branch</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Check which files changed.</li><li>Type the two lines for your issue from the table.</li><li>Push your branch.</li></ol></div>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>Check which files changed (<code>git status</code>).</li><li>Type the lines for your issue from the table.</li><li>Push your branch (<code>git push</code>).</li></ol></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="cmd"><code>git status</code></pre>
           <div class="scroll-x">
             <table>
@@ -1137,12 +1208,18 @@ a table of the busy servers, and results.xlsx with --excel</code></pre>
             </table>
           </div>
 <pre data-kind="cmd"><code>git push</code></pre>
-          <p class="why">Output with a new library: also type <code class="cmd" style="white-space:nowrap">git add requirements.txt THIRD_PARTY.md</code> before the commit (and <code>src/main.py</code> for prettytable). Input with another file name? Change <code>servers.csv</code> to your file name. Docs: add <code>THIRD_PARTY.md</code> also when you only deleted one row.</p></div>
+          <p class="lbl">Output with a new library, before the commit:</p>
+          <ol class="do">
+            <li>Type <code class="cmd" style="white-space:nowrap">git add requirements.txt THIRD_PARTY.md</code>.</li>
+            <li>prettytable too? Type <code class="cmd" style="white-space:nowrap">git add src/main.py</code>.</li>
+          </ol>
+          <p class="why">Input with another file name? Change <code>servers.csv</code> to your file name. Docs: add <code>THIRD_PARTY.md</code> also when you only deleted one row.</p></div>
         <span class="k see">You should see</span><div class="v"><code>git status</code> shows your branch on the first line and your files in red. After <code>commit</code>, for example:
 <pre data-kind="out"><code>[feature/ada-sample-data 5d6e7f8] add: our data with name and score
  2 files changed, 8 insertions(+), 6 deletions(-)</code></pre>
           The first part must be your branch name, not <code>main</code>. Your numbers are different. After <code>push</code>, near the end: <code>feature/ada-sample-data -&gt; feature/ada-sample-data</code>.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
+          <li><code>fatal: pathspec 'data/servers.csv' did not match any files</code>? <code>servers.csv</code> is the example. Type your own file name.</li>
           <li><code>fatal: The current branch feature/... has no upstream branch.</code>? Your branch is new today. Type <code class="cmd" style="white-space:nowrap">git push -u origin feature/&lt;name&gt;-&lt;task&gt;</code> with your branch name.</li>
           <li>The first part of the commit line is <code>[main</code>? You committed on <code>main</code>. Type <code class="cmd" style="white-space:nowrap">git switch -c feature/&lt;name&gt;-&lt;task&gt;</code>. Your commit is now on this branch. Then push with <code>-u origin</code> and the branch name, as above.</li>
           <li><code>nothing added to commit</code> or <code>nothing to commit</code>? You did not save, or you did not add the file. Press <kbd>Ctrl + S</kbd>. Then type the lines again.</li>
@@ -1157,33 +1234,47 @@ a table of the busy servers, and results.xlsx with --excel</code></pre>
     <!-- PART 2 -->
     <div class="step">
       <div class="step-head" id="part2"><span class="step-no">PART 2</span><h3>Pull request, review, merge</h3><span class="budget">25 min</span></div>
-      <p class="goal">Every member opens one pull request for their own issue, and reviews one pull request of a teammate. Review pairs (slide 6): team of four, Input &harr; Process and Output &harr; Docs. Team of three: Input reviews Process, Process reviews Output, Output reviews Input. Team of two: each other. The pull requests can merge in any order.</p>
+      <ol class="do goal">
+        <li>Every member opens one pull request for their own issue (step 1).</li>
+        <li>Every member reviews one pull request of a teammate (step 2).</li>
+        <li>After the approval, the author merges (step 3).</li>
+      </ol>
+      <p class="goal">The pull requests can merge in any order. Who reviews whom (slide 6):</p>
+      <div class="scroll-x">
+        <table class="map">
+          <thead><tr><th>Team</th><th>Who reviews whom</th></tr></thead>
+          <tbody>
+            <tr><td>Team of four</td><td>Input &harr; Process · Output &harr; Docs</td></tr>
+            <tr><td>Team of three</td><td>Input reviews Process · Process reviews Output · Output reviews Input</td></tr>
+            <tr><td>Team of two</td><td>The two members review each other.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="s4">
         <h4><span class="who">Author</span> 1. Open your pull request</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Open your team repository in the browser.</li><li>Click <b>Compare &amp; pull request</b> in the yellow bar for your branch.</li><li>The title box shows your commit message. Keep it.</li><li>Under <b>What this pull request does</b>, write one sentence.</li><li>Change <code>Closes #</code> to <code>Closes #</code> and your issue number.</li><li><b>Process only</b>: add one sentence for each blank, in your own words.</li><li>In <b>Checklist</b>, check the boxes that are true.</li><li>On the right side, click <b>Reviewers</b> and choose your pair.</li><li>Click <b>Create pull request</b>.</li></ol>
-          <p class="why">Why <code>Closes #999</code>: GitHub closes your issue when the pull request is merged.</p></div>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>Open your team repository in the browser.</li><li>Click <b>Compare &amp; pull request</b> in the yellow bar for your branch.</li><li>The title box shows your commit message. Keep it.</li><li>Under <b>What this pull request does</b>, write one sentence.</li><li>After <code>Closes #</code>, type your issue number, for example <code>Closes #12</code>.</li><li><b>Process only</b>: add one sentence for each blank, in your own words.</li><li>In <b>Checklist</b>, type <code>x</code> between <code>[ ]</code> in each true line: <code>[x]</code>.</li><li>On the right side, click <b>Reviewers</b> and choose your reviewer (the member who reviews you in the table above).</li><li>Click <b>Create pull request</b>.</li></ol>
+          <p class="why">Why <code>Closes #12</code>: GitHub closes your issue when the pull request is merged.</p></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="url"><code>https://github.com/OSS-202602-ISS/team-c-project</code></pre>
 <p class="lbl">For example (Input):</p>
 <pre data-kind="edit"><code>Adds data/servers.csv with name and score. It is the default input now.
 
-Closes #999</code></pre>
+Closes #12</code></pre>
 <p class="lbl">Process only, under the sentence:</p>
 <pre data-kind="edit"><code>filter_records: &lt;one sentence in your own words&gt;
 summarize: &lt;one sentence in your own words&gt;</code></pre>
-          <p class="why"><b>Check:</b> no <code>&lt;</code> is left, and <code>#999</code> is your own issue number. The sentence says what the code does. The shape of such a sentence, for the function that is already written: <i>format_label: removes the spaces at both ends and starts each word with a capital letter.</i></p></div>
+          <p class="why"><b>Check:</b> no <code>&lt;</code> is left, and <code>#12</code> is your own issue number. The sentence says what the code does. For example, for <code>format_label()</code> (already written): <i>format_label: removes the spaces at both ends and starts each word with a capital letter.</i></p></div>
         <span class="k see">You should see</span><div class="v">The page of your pull request: your branch goes into <code>main</code>. Near the bottom: <b>Review required</b> and <b>Merging is blocked</b>. It waits for one approval.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
           <li>There is no yellow bar? Click <b>Pull requests</b> &rsaquo; <b>New pull request</b>. Choose <b>base: main</b> and <b>compare:</b> your branch.</li>
-          <li>Your pair is not in the <b>Reviewers</b> list? Under the <b>Reviewer</b> heading in the text, write their username, for example <code>@gildong-hong</code>.</li>
-          <li>Your pair is not here, or busy? Ask another teammate who is here. Nobody in your team can review? Write a comment on your pull request: <code>Review request: instructor</code>. This is the only case where the instructor reviews.</li>
+          <li>Your reviewer is not in the <b>Reviewers</b> list? Under the <b>Reviewer</b> heading in the text, write their username, for example <code>@gildong-hong</code>.</li>
+          <li>Your reviewer is not here, or busy? Ask another teammate who is here. Nobody in your team can review? Write a comment on your pull request: <code>Review request: instructor</code>. This is the only case where the instructor reviews.</li>
         </ul></div>
       </div>
 
       <div class="s4">
-        <h4><span class="who rev">Reviewer</span> 2. Review your pair's pull request</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>On your own PC, open the team repository &rsaquo; <b>Pull requests</b>.</li><li>Open your pair's pull request.</li><li>Click <b>Files changed</b>. Read every changed line.</li><li>Click <b>Review changes</b>.</li><li>Write one sentence: what you checked.</li><li>Choose <b>Approve</b>. Click <b>Submit review</b>.</li></ol>
-          <p class="why">Something is wrong, for example a <code>%</code> in the score column? Choose <b>Request changes</b> and write what to fix. The author fixes it on the same branch, then commits and pushes again.</p></div>
+        <h4><span class="who rev">Reviewer</span> 2. Review a teammate's pull request</h4>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>On your own PC, open the team repository &rsaquo; <b>Pull requests</b>.</li><li>Open the pull request that you review (table above).</li><li>Click <b>Files changed</b>. Read every changed line.</li><li>Click <b>Review changes</b>.</li><li>Write one sentence: what you checked.</li><li>Something is wrong? Choose <b>Request changes</b>, not <b>Approve</b>. Write what to fix.</li><li>The author fixes it and pushes again. Then you do this step again and choose <b>Approve</b>.</li><li>All is fine? Choose <b>Approve</b>. Click <b>Submit review</b>.</li></ol></div>
         <span class="k">Copy</span><div class="v"><p class="lbl">Examples. Write what you checked in this pull request:</p>
 <pre data-kind="edit"><code>I checked line 1 of data/servers.csv: it has name and score. The score column has only numbers.</code></pre>
 <pre data-kind="edit"><code>I read both blanks. The pull request says pytest shows 3 passed. The two sentences match the code.</code></pre>
@@ -1191,7 +1282,7 @@ summarize: &lt;one sentence in your own words&gt;</code></pre>
         <span class="k see">You should see</span><div class="v">On the <b>Conversation</b> tab: <code>&lt;your username&gt; approved these changes</code>.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
           <li>You cannot find <b>Review changes</b>? Look at the top right of the <b>Files changed</b> tab. On some screens, the button is called <b>Submit review</b>.</li>
-          <li>You cannot choose <b>Approve</b>? It is your own pull request. Your pair approves it.</li>
+          <li>You cannot choose <b>Approve</b>? It is your own pull request. Your reviewer approves it.</li>
         </ul></div>
       </div>
 
@@ -1199,15 +1290,21 @@ summarize: &lt;one sentence in your own words&gt;</code></pre>
         <h4><span class="who">Author</span> 3. Merge your pull request</h4>
         <span class="k">Do</span><div class="v"><ol class="do"><li>Open your pull request after the approval.</li><li>Click <b>Merge pull request</b>.</li><li>Click <b>Confirm merge</b>.</li></ol></div>
         <span class="k">Copy</span><div class="v">Nothing to type.</div>
-        <span class="k see">You should see</span><div class="v">A purple <b>Merged</b> label. Your issue shows <b>Closed</b>. Do not click <b>Delete branch</b>.</div>
+        <span class="k see">You should see</span><div class="v">A purple <b>Merged</b> label. Your issue shows <b>Closed</b>. Do not click <b>Delete branch</b>. Why: PART 4 checks that your branch is still on GitHub.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
-          <li><b>Merge pull request</b> is grey? There is no approval yet. Tell your pair the title of your pull request.</li>
+          <li><b>Merge pull request</b> is grey? There is no approval yet. Tell your reviewer the title of your pull request.</li>
           <li><code>This branch has conflicts that must be resolved</code>? Two branches changed the same lines. Do not click anything yet. Show this to the instructor.</li>
         </ul></div>
       </div>
       <div class="callout">
         <span class="mk">While you wait</span>
-        <p>Your pull request waits for a review? Review your pair's pull request first. Nothing to review? Write one line on paper for <code>AI_USAGE.md</code>: which AI tool, what you asked, and what you did with the answer. The final docs writer needs it in PART 3.</p>
+        <div class="cbody">
+          <ol class="do">
+            <li>Your pull request waits for a review? Review your teammate's pull request first.</li>
+            <li>Nothing to review? Write one line on paper for <code>AI_USAGE.md</code>: which AI tool, what you asked, and what you did with the answer.</li>
+            <li>Give this line to the final docs writer (PART 3, step 4).</li>
+          </ol>
+        </div>
       </div>
       <p class="done"><b>Done when</b> my pull request merged with one approval · I approved one teammate's pull request with one sentence</p>
     </div>
@@ -1215,7 +1312,13 @@ summarize: &lt;one sentence in your own words&gt;</code></pre>
     <!-- PART 3 -->
     <div class="step">
       <div class="step-head" id="part3"><span class="step-no">PART 3</span><h3>Run on main, then the final files</h3><span class="budget">30 min</span></div>
-      <p class="goal">Start PART 3 when every member who is here has a <b>Merged</b> pull request. Why: the new branches in steps 2 and 4 must start from the newest <code>main</code>. Step 1 is for every member. Then two members each make one small pull request at the same time: the Process member (steps 2 and 3) and the final docs writer (step 4).</p>
+      <ol class="do goal">
+        <li>Start PART 3 when every member who is here has a <b>Merged</b> pull request.</li>
+        <li>Every member does step 1.</li>
+        <li>The Process member does steps 2 and 3. At the same time, the final docs writer does step 4.</li>
+        <li>Both open one small pull request (step 5). The other members review these two pull requests.</li>
+      </ol>
+      <p class="goal">Why wait for the merges: the new branches in steps 2 and 4 must start from the newest <code>main</code>.</p>
 
       <div class="s4">
         <h4>1. Every member: run the tool on main</h4>
@@ -1242,17 +1345,18 @@ python -m src.main</code></pre></div>
 4 record(s) kept - average 84.2, highest Web-02</code></pre>
           Two log lines first. Each starts with the date and time where <code>…</code> is. Then your title, your table with your column names and your rows, and the summary line. The table has only rows with <code>score &gt;= 70</code>, because <code>min_score</code> is still 70.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
-          <li><code>2 failed, 1 passed</code>, or <code>The program runs, but the two blanks are not filled in yet</code>? The Process pull request is not merged yet. Check the <b>Pull requests</b> tab.</li>
+          <li>The table is empty, and the last line is <code>0 record(s) kept</code>? Your numbers are below 70. This is fine. The Process member changes <code>min_score</code> in step 2.</li>
+          <li><code>2 failed, 1 passed</code>, or <code>The program runs, but the two blanks are not filled in yet</code>? The Process pull request is not merged yet, or it did not change the files in its box (PART 1, step 2).</li>
           <li><code>KeyError: 'score'</code>? Line 1 of your CSV has no <code>score</code> (check spaces and capital letters). The Input member fixes it: new branch from <code>main</code>, commit <code>fix: score column</code>, pull request.</li>
           <li><code>TypeError: '&gt;=' not supported between instances of 'str' and 'int'</code>? The score column has a word or <code>%</code>. The Input member fixes it the same way.</li>
-          <li>The table shows <code>disk</code>, <code>network</code>, <code>cpu</code>? This is the template data: the Input pull request is not merged yet.</li>
+          <li>The table shows <code>disk</code>, <code>network</code>, <code>cpu</code>? This is the template data. The Input pull request is not merged yet, or it did not change the files in its box (PART 1, step 2).</li>
           <li><code>ModuleNotFoundError: No module named 'tabulate'</code>? Type <code class="cmd" style="white-space:nowrap">pip install -r requirements.txt</code>. Still there? The line <code>tabulate==0.10.0</code> is missing in <code>requirements.txt</code>.</li>
         </ul></div>
       </div>
 
       <div class="s4">
         <h4><span class="who">Process</span> 2. min_score, and test rows 4, 1 and 5</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Make a new branch from <code>main</code> (line 1).</li><li>Open <code>config.yaml</code>. In line 3, change <code>70</code> to <code>999</code>. Save.</li><li>Run the tool (line 2). Write the result in row 4 of <code>docs/manual-test-table.md</code>.</li><li>In <code>config.yaml</code>, change <code>999</code> to your team's number. Save.</li><li>Run the tool again (line 2). Write the result in row 1.</li><li>Run line 3. Write the result in row 5.</li></ol>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>Make a new branch from <code>main</code> (line 1).</li><li>Open <code>config.yaml</code>. In line 3, change <code>70</code> to <code>999</code>. Save.</li><li>Run the tool (line 2). Write the result in row 4 of <code>docs/manual-test-table.md</code>.</li><li>In <code>config.yaml</code>, change <code>999</code> to your team's min_score (the number in your plan). Save.</li><li>Run the tool again (line 2). Write the result in row 1.</li><li>Run line 3. Write the result in row 5.</li></ol>
           <p class="why">Why 999 first: no row has a score that high. So row 4 shows what the tool does with an empty result. Then your own number stays in the file.</p></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="cmd"><code>git switch -c feature/ada-min-score
 python -m src.main
@@ -1261,10 +1365,10 @@ python -m src.main --excel output/results.xlsx</code></pre>
 <pre data-kind="code"><code>min_score: 70</code></pre>
 <p class="lbl">Change only the number. Keep the comment after <code>#</code>. For example:</p>
 <pre data-kind="code"><code>min_score: 80</code></pre>
-<p class="lbl">In <code>docs/manual-test-table.md</code>, write in the 5th cell (<b>What actually happened</b>) and change <code>☐</code> to <code>☑</code> when it passed. For example, row 1:</p>
+<p class="lbl">In <code>docs/manual-test-table.md</code>, write in the 5th cell (<b>What actually happened</b>). Change <code>☐</code> to <code>☑</code> when it passed. For example, row 1:</p>
 <pre data-kind="code"><code>| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | Table with 3 servers, average 87.7 | ☑ |</code></pre>
           <p class="why"><b>Check:</b> <code>80</code> is your team's number. Write what you really saw on your screen, not the example.</p></div>
-        <span class="k see">You should see</span><div class="v">With 999: an empty table and <code>0 record(s) kept - average 0.0, highest n/a</code>. With your number: fewer rows than with 70, for example <code>3 record(s) kept - average 87.7, highest Web-02</code>. With <code>--excel</code>: the table, the summary line, and at the end <code>Saved output/results.xlsx</code>.</div>
+        <span class="k see">You should see</span><div class="v">With 999: an empty table and <code>0 record(s) kept - average 0.0, highest n/a</code>. With your number: the rows with <code>score &gt;= </code> your number, for example <code>3 record(s) kept - average 87.7, highest Web-02</code>. With <code>--excel</code>: the table, the summary line, and at the end <code>Saved output/results.xlsx</code>.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
           <li>The table did not change after you changed <code>config.yaml</code>? You did not save. Press <kbd>Ctrl + S</kbd> and run again.</li>
           <li><code>fatal: a branch named 'feature/ada-min-score' already exists</code>? Type the line without <code>-c</code>.</li>
@@ -1272,15 +1376,16 @@ python -m src.main --excel output/results.xlsx</code></pre>
       </div>
 
       <div class="s4">
-        <h4><span class="who">Process</span> 3. Test rows 2 and 3, pytest, your plan</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Make an empty file <code>data/empty.csv</code> (line 1).</li><li>Run the tool with the empty file (line 2). Write the result in row 2.</li><li>Run the tool with a file that does not exist (line 3). Write the result in row 3.</li><li>Run the tests (line 4). Under <b>Automated tests</b>, replace the two lines inside the <code>```</code> box with the last line of your run.</li><li>Under <b>Known limitations</b>, change the line <code>- \&lt;e.g. only reads UTF-8 CSV files\&gt;</code> to your own line.</li><li>Row 6 is your own case from Chapter 11. Run it and write what happened. Row 6 still shows <code>\&lt;your own case\&gt;</code>? Add one case of your own first, for example a row whose score is exactly <code>min_score</code>.</li><li>Open <code>docs/project-plan.md</code>. Does the <b>Processing step</b> line say another rule? Change it to the rule of the tool (PLAN FIRST, step 2).</li><li>Save each file.</li></ol></div>
+        <h4><span class="who">Process</span> 3. Test rows 2, 3 and 6, pytest, your plan</h4>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>Make an empty file <code>data/empty.csv</code> (line 1).</li><li>Run the tool with the empty file (line 2). Write the result in row 2.</li><li>Run the tool with a file that does not exist (line 3). Write the result in row 3.</li><li>Row 6 still shows <code>\&lt;your own case\&gt;</code>? Write your own case in row 6. For example, a row with a score equal to <code>min_score</code> (see the example below).</li><li>Run your row 6 case. Write what happened in row 6.</li><li>Run the tests (line 4). Under <b>Automated tests</b>, replace the two lines inside the <code>```</code> box with the last line of your run.</li><li>Under <b>Known limitations</b>, change the line <code>- \&lt;e.g. only reads UTF-8 CSV files\&gt;</code> to your own line.</li><li>Open <code>docs/project-plan.md</code>. Does the <b>Processing step</b> line say another rule? Change it to the rule of the tool (PLAN FIRST, step 2).</li><li>Save each file.</li></ol></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="cmd"><code>type nul &gt; data\empty.csv
 python -m src.main --input data/empty.csv
 python -m src.main --input data/nope.csv
 python -m pytest</code></pre>
-<p class="lbl">For example, rows 2 and 3 and one known limitation:</p>
+<p class="lbl">For example, rows 2, 3 and 6 and one known limitation:</p>
 <pre data-kind="code"><code>| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | Crash: EmptyDataError | ☐ |
-| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | Crash: FileNotFoundError, names data/nope.csv | ☐ |</code></pre>
+| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | Crash: FileNotFoundError, names data/nope.csv | ☐ |
+| 6 | Score equal to min_score | a row with score 80 | The row is in the table | The row is in the table | ☑ |</code></pre>
 <pre data-kind="code"><code>- The tool crashes with a long error when the input file is empty or missing (rows 2 and 3).</code></pre>
           <p class="why">Why <code>☐</code> stays in rows 2 and 3: the expected result is "no crash", and the tool crashes. The file says it: an honest table scores better than pretending. A clear message for these two cases is Track B (see below).</p></div>
         <span class="k see">You should see</span><div class="v">Line 1 prints nothing. Line 2 ends with <code>pandas.errors.EmptyDataError: No columns to parse from file</code>. Line 3 ends with <code>FileNotFoundError: [Errno 2] No such file or directory: 'data/nope.csv'</code>. Line 4: <code>3 passed</code>.</div>
@@ -1291,10 +1396,10 @@ python -m pytest</code></pre>
 
       <div class="s4">
         <h4><span class="who">Final docs writer</span> 4. README, LICENSE, AI_USAGE, THIRD_PARTY</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Who: team of four, the Docs member. Team of three, the Input member. Team of two, member Y.</li><li>Make a new branch from <code>main</code> (line 1, with your name).</li><li><code>README.md</code>: replace every <code>\&lt;...\&gt;</code> in lines 1 to 6 and in section 1. Lines 3 and 4 (they start with <code>&gt;</code>) become one line: <code>&gt;</code> and your one sentence. Keep one Track.</li><li><code>README.md</code>: at the end of section 2, just above <code>## 3. Your two blanks</code>, add your example (see below).</li><li><code>LICENSE</code>: in line 3, write your team name.</li><li><code>AI_USAGE.md</code>: change the example row to your team's rows, one row for each use of AI.</li><li>Team of two or three: open <code>requirements.txt</code> and delete the whole line <code>requests==2.34.2</code>.</li><li><code>THIRD_PARTY.md</code>: every library in <code>requirements.txt</code> has one row. No <code>\&lt;add yours\&gt;</code> row is left.</li><li>Save each file.</li></ol>
-          <p class="why">Why one writer: one member changes these files, so there is no conflict. Your teammates tell you their AI use (PART 2, "While you wait").</p></div>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>Who: team of four, the Docs member. Team of three, the Input member. Team of two, member Y.</li><li>Make a new branch from <code>main</code> (line 1, with your name).</li><li><code>README.md</code> line 1: your project name.</li><li><code>README.md</code> lines 3 and 4: delete them and write one line: <code>&gt;</code> and your sentence.</li><li><code>README.md</code> line 6: your team letter, your usernames, and <code>A only</code> or <code>A + B</code> (delete the other and <code>(keep one)</code>).</li><li><code>README.md</code> section 1: replace each <code>\&lt;...\&gt;</code> (team of two or three; the Docs member did it in PART 1).</li><li><code>README.md</code>: at the end of section 2, just above <code>## 3. Your two blanks</code>, add your example (see below).</li><li><code>LICENSE</code>: in line 3, write your team name.</li><li><code>AI_USAGE.md</code>: change the example row to your team's rows, one row for each use of AI.</li><li>Team of two or three: open <code>requirements.txt</code> and delete the whole line <code>requests==2.34.2</code>.</li><li><code>THIRD_PARTY.md</code>: every library in <code>requirements.txt</code> has one row. Delete the row <code>| \&lt;add yours\&gt; |</code> if it is still there.</li><li>Save each file.</li></ol>
+          <p class="why">Why one writer: one member changes these files, so there is no conflict. Your teammates give you their AI use (PART 2, "While you wait").</p></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="cmd"><code>git switch -c feature/ada-final-docs</code></pre>
-<p class="lbl"><code>README.md</code>, new lines above <code>## 3. Your two blanks</code>. Paste the output from step 1 inside the <code>```</code> lines:</p>
+<p class="lbl"><code>README.md</code>, new lines above <code>## 3. Your two blanks</code>:</p><ol class="do"><li>Run <code>python -m src.main</code> again.</li><li>Copy the table and the summary line.</li><li>Paste them inside the <code>```</code> lines:</li></ol>
 <pre data-kind="code"><code>Example: `python -m src.main` with data/servers.csv prints
 
 ```
@@ -1337,7 +1442,13 @@ python -m pytest</code></pre>
       </div>
       <div class="callout">
         <span class="mk">Track B (optional)</span>
-        <p>Everything is merged, and time is left? Choose one, on a new branch with a pull request. A) Your own rule from your plan (text or date) as a second function in <code>src/process.py</code>, with its own test in <code>tests/test_process.py</code>. B) A clear message for rows 2 and 3: in <code>read_records()</code>, catch the error and print the file name. Then change <code>☐</code> to <code>☑</code>. Track B is not part of the grade.</p>
+        <div class="cbody">
+          <p>Everything is merged, and time is left? Track B is not part of the grade.</p><ol class="do"><li>Choose one option below.</li><li>Make a new branch from <code>main</code>.</li><li>Do the change and open a pull request.</li></ol>
+          <ol class="do">
+            <li>Your own rule from your plan (text or date): a second function in <code>src/process.py</code>, with its own test in <code>tests/test_process.py</code>.</li>
+            <li>A clear message for rows 2 and 3: in <code>read_records()</code>, catch the error and print the file name. Then change <code>☐</code> to <code>☑</code>.</li>
+          </ol>
+        </div>
       </div>
       <p class="goal">Next: <a href="#" onclick="document.getElementById('tab-task').click();window.scrollTo(0,0);return false;">open the Assignment tab</a> and check the final checklist together.</p>
       <p class="done"><b>Done when</b> main: pytest 3 passed · python -m src.main shows our table with our rows · min_score pull request merged · final docs pull request merged</p>
@@ -1394,7 +1505,14 @@ cmdkey /list | findstr github</code></pre></div>
 
     <div class="step">
       <div class="step-head"><span class="step-no">Stuck?</span><h3>Prompts you can copy and paste</h3></div>
-      <p class="goal">Ask for help in this order: 1. ask AI, 2. read the recipe card for the library and the course FAQ, 3. ask your team, 4. ask the instructor. Replace the parts in &lt; &gt; with what is on your own screen.</p>
+      <p class="goal">Ask for help in this order:</p>
+      <ol class="do goal">
+        <li>Ask AI (the prompts below).</li>
+        <li>Read the recipe card for the library and the course FAQ.</li>
+        <li>Ask your team.</li>
+        <li>Ask the instructor.</li>
+      </ol>
+      <p class="goal">Replace the parts in &lt; &gt; with what is on your own screen.</p>
       <pre><code>I ran "python -m pytest" in my team repository.
 Here are the lines of the failed test:
 &lt;paste the lines from FAILED or AssertionError&gt;
@@ -1428,13 +1546,24 @@ not the answer.
       </div>
       <div class="callout">
         <span class="mk">Not in class today?</span>
-        <p>Ask your team which issue is yours. On a PC with Python and Git, do Lab PART 0, PART 1 and PART 2 for your issue. Your own pull request must be merged into <code>main</code> before the deadline. Is a pull request waiting for your review? Review it.</p>
+        <div class="cbody"><ol class="do">
+          <li>Ask your team which issue is yours.</li>
+          <li>On a PC with Python and Git, do Lab PART 0, PART 1 and PART 2 for your issue.</li>
+          <li>Get your own pull request merged into <code>main</code> before the deadline.</li>
+          <li>Is a pull request waiting for your review? Review it.</li>
+        </ol></div>
       </div>
     </div>
 
     <div class="step">
       <div class="step-head" id="checklist"><span class="step-no">Team</span><h3>Final checklist: 16 rows from the syllabus</h3><span class="budget">15 min</span></div>
-      <p class="goal">Open your team repository: <code>https://github.com/OSS-202602-ISS/team-&lt;letter&gt;-project</code>. Look at <code>main</code> (the default page). Check each row together. A check box only helps you today: it is not sent anywhere.</p>
+      <ol class="do goal">
+        <li>Open your team repository: <code>https://github.com/OSS-202602-ISS/team-&lt;letter&gt;-project</code>.</li>
+        <li>Look at <code>main</code> (the default page).</li>
+        <li>Check each row together.</li>
+        <li>Fix what is missing.</li>
+      </ol>
+      <p class="goal">A check box only helps you today: it is not sent anywhere.</p>
       <div class="scroll-x">
         <table class="map cl">
           <thead><tr><th>✓</th><th>Item</th><th>Required?</th><th>Where you see it on GitHub</th><th>Missing? Do</th></tr></thead>
@@ -1460,18 +1589,23 @@ not the answer.
       </div>
       <div class="callout">
         <span class="mk">Your own record</span>
-        <p>Rows 1 to 11 are for the whole team. Rows 12 and 13 show each member. The team gets one score for <code>main</code>. Your own share is multiplied by your individual coefficient (0.8 / 1.0 / 1.1, in the syllabus). No own feature pull request in <code>main</code> at the deadline: your coefficient is 0.8.</p>
+        <p>Rows 1 to 11 and 14 to 16 are for the whole team. Rows 12 and 13 show each member. The team gets one score for <code>main</code>. Your own share is multiplied by your individual coefficient (the number that multiplies your share of the team score: 0.8 / 1.0 / 1.1, in the syllabus). No own feature pull request in <code>main</code> at the deadline: your coefficient is 0.8.</p>
       </div>
       <p class="done"><b>Checklist done?</b> Now the final 10% below. Then <a href="#" onclick="document.getElementById('tab-lab').click();document.getElementById('part4').scrollIntoView();return false;">go back to the Lab tab</a> and do PART 4.</p>
     </div>
 
     <div class="step">
       <div class="step-head" id="final10"><span class="step-no">Each student</span><h3>Final 10%: My contribution and peer evaluation</h3><span class="budget">15 min</span></div>
-      <p class="goal">The last 15 minutes of the class. Each student does both parts alone, in their own words. You can finish them after the class, before the deadline in the ecampus notice.</p>
+      <p class="goal">The last 15 minutes of the class.</p>
+      <ol class="do goal">
+        <li>Each student does part 1 and part 2 alone, in their own words.</li>
+        <li>Not finished in class? Finish both before the deadline in the ecampus notice.</li>
+      </ol>
 
       <div class="s4">
         <h4>1. My contribution: one issue in practice-pr (6 points)</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Open the link below. It opens a new issue with the form <b>My contribution</b>.</li><li>Title: <code>[Final]</code>, your student ID and your name.</li><li>Under <b>My pull request</b>: paste the link to one of your own pull requests in your team repository. Your pull request must be merged by the deadline. Not merged yet? Paste the link now, and get it merged before the deadline.</li><li>Under <b>Three answers about one change in that pull request</b>: answer the three questions about one change.</li><li>Under <b>One library and its license</b>: the library name, the license name, and one line: what this license asks of you.</li><li>Click <b>Create</b>.</li></ol></div>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>Open the link below. It opens a new issue with the form <b>My contribution</b>.</li><li>Title: after <code>[Final]</code>, type your student ID and your name.</li><li>Under <b>My pull request</b>: paste the link to one of your own feature pull requests (not the plan pull request) in your team repository. Your pull request must be merged by the deadline. Not merged yet? Paste the link now, and get it merged before the deadline.</li><li>Under <b>Three answers about one change in that pull request</b>: answer the three questions about one change.</li><li>Under <b>One library and its license</b>: the library name, the license name, and one line: what this license asks of you.</li><li>Click <b>Create</b>.</li></ol>
+          <p class="why">No pull request yet? Do part 2 (the form) now. Open this issue after you open your pull request, before the deadline.</p></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="url"><code>https://github.com/OSS-202602-ISS/practice-pr/issues/new?template=my-contribution.md</code></pre>
 <pre data-kind="edit"><code>[Final] 20260000 Ada Lee</code></pre>
           <p class="why"><b>Check:</b> the title has your own student ID and name. Your pull request link looks like <code>https://github.com/OSS-202602-ISS/team-c-project/pull/999</code>.</p>
@@ -1491,12 +1625,12 @@ not the answer.
 
       <div class="s4">
         <h4>2. Peer evaluation: one Google form (4 points)</h4>
-        <span class="k">Do</span><div class="v"><ol class="do"><li>Open the form link below. You do not sign in.</li><li>Write your private code from your code slip.</li><li>Write your team letter.</li><li>Write the GitHub usernames of your teammates, one on each line.</li><li>For each teammate, choose how much they did: <b>A lot</b>, <b>Their fair part</b>, <b>A little</b> or <b>Nothing that I saw</b>.</li><li>Write one sentence about each teammate.</li><li>Click <b>Submit</b>.</li></ol>
+        <span class="k">Do</span><div class="v"><ol class="do"><li>Open the form link below. You do not sign in.</li><li>Write your private code (for example <code>AB12</code>) from the paper slip.</li><li>Write your team letter.</li><li>Write the GitHub usernames of your teammates (not you), one on each line. Line 1 is Teammate 1 in the next question.</li><li>For each teammate, choose how much they did: <b>A lot</b>, <b>Their fair part</b>, <b>A little</b> or <b>Nothing that I saw</b>.</li><li>Write one sentence about each teammate.</li><li>Click <b>Submit</b>.</li></ol>
           <p class="why">Why the private code: the form has no sign-in. Your code shows that the answer is yours.</p></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="url"><code>https://docs.google.com/forms/d/e/1FAIpQLSf614pdK0S31uoXTiLqlHD33Bv3TLmgI7gLTkr-HM_N1La0Pg/viewform</code></pre></div>
         <span class="k see">You should see</span><div class="v">A page that says your answer was recorded.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
-          <li>You do not have your code slip? Ask the instructor for it.</li>
+          <li>You do not have your paper slip? Ask the instructor for it.</li>
         </ul></div>
       </div>
       <div class="callout">
