@@ -617,8 +617,9 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
           <line class="s-line" x1="506" y1="236" x2="628" y2="236" stroke-width="2" stroke-dasharray="5 4"/>
         </svg>
       </div>
-      <p class="places-cap" data-step="2">Team of three: no Docs lane. The Input member writes <code>README.md</code> later (Lab PART 3). Team of two: one member does Input and Process, as two pull requests.</p>
       <ul class="lines">
+        <li data-step="2"><b>Team of three</b> — No Docs lane. The Input member writes <code>README.md</code> later (Lab PART 3).</li>
+        <li data-step="2"><b>Team of two</b> — One member does Input and Process, as two pull requests.</li>
         <li data-step="3"><b><code>config.yaml</code></b> — The Output member changes line 2 (<code>title</code>). The Process member changes line 3 (<code>min_score</code>) in Lab PART 3, step 2, on a new branch from the newest <code>main</code>. Why: two changes on lines next to each other make a conflict.</li>
         <li data-step="4"><b>New library</b> — The member who <strong class="kw">imports</strong> it adds two lines in the same pull request: <code>tabulate==0.10.0</code> in <code>requirements.txt</code>, and one row in <code>THIRD_PARTY.md</code>.</li>
       </ul>
@@ -736,7 +737,8 @@ pre[data-kind="url"] code{white-space:pre-wrap; overflow-wrap:anywhere;}
             <tr><td><code>LICENSE</code> · <code>.gitignore</code> · <code>CONTRIBUTING.md</code></td><td>yes: check they are still there</td><td>PART 3</td></tr>
             <tr><td><code>requirements.txt</code> (pinned) · <code>THIRD_PARTY.md</code> · <code>AI_USAGE.md</code></td><td>yes: add your library and your AI use</td><td>PART 1, 3</td></tr>
             <tr><td><code>docs/project-plan.md</code></td><td>yes: your plan</td><td style="white-space:nowrap">PLAN FIRST</td></tr>
-            <tr><td>3+ issues · 3+ team pull requests · 1+ own pull request per member · 1+ review by a teammate</td><td>no: your work on GitHub</td><td>PART 1, 2</td></tr>
+            <tr><td><span class="who">Team</span> 3+ issues · 3+ team pull requests</td><td>no: your work on GitHub</td><td>PART 1, 2</td></tr>
+            <tr><td><span class="who">Each member</span> 1+ own pull request · 1+ review by a teammate</td><td>no: your work on GitHub</td><td>PART 1, 2</td></tr>
             <tr><td><code>docs/manual-test-table.md</code> · <code>python -m pytest</code></td><td>yes: you write the results</td><td>PART 3</td></tr>
             <tr><td>Release or tag</td><td colspan="2">optional: not needed</td></tr>
           </tbody>
