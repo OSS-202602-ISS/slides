@@ -424,6 +424,9 @@ pre[data-kind="file"]::before, pre[data-kind="edit"]::before{background:var(--ac
 .who{display:inline-block; font-family:var(--body); font-size:.74rem; font-weight:700; letter-spacing:.02em; padding:2px 10px; border-radius:20px; background:var(--cmd-bg); color:var(--cmd-ink); white-space:nowrap;}
 .who.rev{background:var(--warn); color:var(--surface);}
 .s4 .opt{margin:8px 0 2px; font-weight:700; color:var(--accent-ink);}
+.rolebox{border:2px solid var(--line-strong); border-radius:10px; padding:0 14px 10px; margin:16px 0;}
+.rolebox > .rolehead{margin:0 -14px 10px; padding:8px 14px; font-size:1.05rem; border-bottom:2px solid var(--line-strong); border-radius:8px 8px 0 0; background:var(--accent-soft);}
+.rolehead .only{font-weight:400; color:var(--ink-2);}
 table.map td, table.map th{font-size:.93rem;}
 .slide table.map td, .slide table.map th{font-size:1rem;}
 @media print{ .scroll-x{overflow:visible;} td code.cmd, li code.cmd{white-space:normal !important;} }
@@ -1052,7 +1055,8 @@ git switch feature/ada-sample-data</code></pre></div>
         <span class="k">Do</span><div class="v"><ol class="do"><li>Find the box for your issue below: Input, Process, Output or Docs.</li><li>Do only the change for your issue.</li><li>Use made-up data only: no real names and no personal data.</li><li>Save with <kbd>Ctrl + S</kbd>.</li></ol></div>
         <span class="k">Copy</span><div class="v">
 
-          <p class="opt"><span class="who">Input</span> your CSV with name and score</p>
+                    <div class="rolebox">
+<p class="opt rolehead"><span class="who">Input</span> <span class="only">Only the Input member</span> · your CSV with name and score</p>
           <p>No CSV file yet? In the Explorer, right-click <code>data</code> &rarr; <b>New File…</b> &rarr; type your file name, for example <code>servers.csv</code>.</p>
           <p class="lbl">a) Open your CSV file in <code>data/</code> (from Chapter 11). Line 1 has the column names. Find this line, for example:</p>
 <pre data-kind="code"><code>name,cpu,status</code></pre>
@@ -1088,8 +1092,10 @@ db-02,74,ok</code></pre>
           <p class="lbl">Change only the file name to your file:</p>
 <pre data-kind="code"><code>default="data/servers.csv"</code></pre>
           <p class="why">Why: then <code class="cmd" style="white-space:nowrap">python -m src.main</code> reads your file without <code>--input</code>. <b>Check:</b> <code>servers.csv</code> is your own file name, the same as in <code>data/</code>.</p>
+          </div>
 
-          <p class="opt"><span class="who">Process</span> the two blanks in <code>src/process.py</code></p>
+          <div class="rolebox">
+<p class="opt rolehead"><span class="who">Process</span> <span class="only">Only the Process member</span> · the two blanks in <code>src/process.py</code></p>
           <p class="lbl">a) Run the tests first:</p>
 <pre data-kind="cmd"><code>python -m pytest</code></pre>
           <p>The last line shows <code>2 failed, 1 passed</code>.</p>
@@ -1114,8 +1120,10 @@ db-02,74,ok</code></pre>
     return {"count": len(records), "highest": highest, "average": average}</code></pre>
             <p><code>lambda r: r["score"]</code> is a very small function: it gives the score of one row. <code>max()</code> uses it to compare the rows. You write one sentence for each blank in your pull request (PART 2), so read each line until you can explain it.</p>
           </details>
+          </div>
 
-          <p class="opt"><span class="who">Output</span> your column names in <code>src/io_utils.py</code></p>
+          <div class="rolebox">
+<p class="opt rolehead"><span class="who">Output</span> <span class="only">Only the Output member</span> · your column names in <code>src/io_utils.py</code></p>
           <p class="lbl">Open <code>src/io_utils.py</code>. Find these two lines in <code>render_table()</code> (<kbd>Ctrl + F</kbd>, type <code>add_column</code>):</p>
 <pre data-kind="code"><code>    table.add_column("Name")
     table.add_column("Score", justify="right")</code></pre>
@@ -1166,8 +1174,10 @@ db-02,74,ok</code></pre>
 <pre data-kind="code"><code>| prettytable | 3.19.0 | BSD-3-Clause | Printing the second table |</code></pre>
             <p>After the install, the last line names <code>prettytable-3.19.0</code> and <code>wcwidth-0.9.5</code> (a library that prettytable needs).</p>
           </details>
+          </div>
 
-          <p class="opt"><span class="who">Docs</span> team of four: <code>README.md</code>, <code>requirements.txt</code>, <code>THIRD_PARTY.md</code></p>
+          <div class="rolebox">
+<p class="opt rolehead"><span class="who">Docs</span> <span class="only">Only the Docs member</span> · team of four: <code>README.md</code>, <code>requirements.txt</code>, <code>THIRD_PARTY.md</code></p>
           <p class="lbl">a) Open <code>README.md</code>. In section 1, the table has a column <b>In your project</b>. Find the three cells with <code>\&lt;</code> in this column:</p>
 <pre data-kind="code"><code>\&lt;what your tool reads\&gt;
 \&lt;the one thing your tool decides or calculates\&gt;
@@ -1184,7 +1194,9 @@ a table of the busy servers, and results.xlsx with --excel</code></pre>
             <li>Your plan adds tabulate or prettytable? Leave the row. The Output member changes it.</li>
             <li>No new library? Delete this whole row.</li>
           </ol>
-        </div>
+          </div>
+
+</div>
         <span class="k see">You should see</span><div class="v">Your change in the file. The tab of the file in VS Code shows no dot, because the file is saved. <b>Process</b>: <code>python -m pytest</code> shows <pre data-kind="out"><code>==== 3 passed in 0.03s ====</code></pre>Your line has more <code>=</code> signs, and your time can be different.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
           <li><code>IndentationError</code>? A line has the wrong number of spaces at the start. Use 4 spaces inside a function, 8 inside the <code>if</code>.</li>
