@@ -312,6 +312,7 @@ pre[data-kind="cmd"]::before{content:"Type in cmd";}
 pre[data-kind="out"]::before{content:"Output";}
 pre[data-kind="file"]::before{content:"In the file";}
 pre[data-kind="url"]::before{content:"Open in the browser";}
+pre[data-label]::before{content:attr(data-label);}
 @media (max-width:620px){ .s4{grid-template-columns:1fr; gap:4px;} }
 @media print{ .s4{break-inside:avoid;} }
 
@@ -429,6 +430,8 @@ pre[data-kind="file"]::before, pre[data-kind="edit"]::before{background:var(--ac
 .subwho{margin:.5rem 0 .15rem; font-weight:700;} .subwho:first-child{margin-top:0;}
 .tnote{margin:.3rem 0 0; font-size:.9rem; color:var(--ink-2);}
 ul.opts{margin:.4rem 0 0; padding-left:1.2em;} ul.opts > li{margin:.25rem 0;}
+tr.grp td{background:var(--accent-soft); font-weight:700; color:var(--accent-ink); padding-top:.45rem; padding-bottom:.45rem;}
+ul.notes{margin:.9rem 0 0; padding-top:.6rem; border-top:1px dashed var(--line-strong); padding-left:1.2em; font-size:.92rem; color:var(--ink-2);} ul.notes > li{margin:.2rem 0;}
 .rolehead .only{font-weight:400; color:var(--ink-2);}
 table.map td, table.map th{font-size:.93rem;}
 .slide table.map td, .slide table.map th{font-size:1rem;}
@@ -1579,6 +1582,7 @@ not the answer.
         <table class="map cl">
           <thead><tr><th>✓</th><th>Item</th><th>Required?</th><th>Where you see it on GitHub</th><th>Missing? Do</th></tr></thead>
           <tbody>
+            <tr class="grp"><td colspan="5">Code and files · rows 1 to 9</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 1 done"></td><td><b>1.</b> Working source code</td><td>Required</td><td>On your PC, on <code>main</code>: <code>python -m src.main</code> shows your table with your rows.</td><td>Lab PART 1, PART 3 step 1</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 2 done"></td><td><b>2.</b> <code>README.md</code>, with how to run it and an example</td><td>Required</td><td>Already in the template. The front page: your name, your sentence, section 1 filled, an example output in section 2.</td><td>Lab PART 1 (Docs), PART 3 step 4</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 3 done"></td><td><b>3.</b> <code>LICENSE</code></td><td>Required</td><td>Already in the template. Line 3 has your team name, not <code>&lt;TEAM NAME - fill this in&gt;</code>.</td><td>Lab PART 3 step 4</td></tr>
@@ -1588,12 +1592,15 @@ not the answer.
             <tr><td><input type="checkbox" aria-label="Row 7 done"></td><td><b>7.</b> <code>AI_USAGE.md</code></td><td>Required if you used AI</td><td>Already in the template. Your team's rows, not the example row.</td><td>Lab PART 3 step 4</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 8 done"></td><td><b>8.</b> <code>CONTRIBUTING.md</code></td><td>Recommended</td><td>Already in the template: check it is still there.</td><td>—</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 9 done"></td><td><b>9.</b> <code>docs/project-plan.md</code></td><td>Required</td><td>Already in the template. Sections 1 to 4 show no text in <code>&lt; &gt;</code>, like <code>&lt;project name&gt;</code>.</td><td>Lab PLAN FIRST</td></tr>
+            <tr class="grp"><td colspan="5">Work on GitHub · rows 10 to 13</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 10 done"></td><td><b>10.</b> 3 or more issues</td><td>Required</td><td><b>Issues</b> tab, open and closed together. The <code>[Checkpoint]</code> issue from the instructor does not count.</td><td>Lab PART 1 step 1</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 11 done"></td><td><b>11.</b> 3 or more team pull requests</td><td>Required</td><td><b>Pull requests</b> &rsaquo; <b>Closed</b>: 3 or more show <b>Merged</b>.</td><td>Lab PART 2, PART 3</td></tr>
-            <tr><td><input type="checkbox" aria-label="Row 12 done"></td><td><b>12.</b> 1 or more pull requests per member</td><td>Required</td><td>Each member has one own feature pull request with <b>Merged</b>. The PM's plan pull request does not count for this row.</td><td>Lab PART 1, PART 2</td></tr>
-            <tr><td><input type="checkbox" aria-label="Row 13 done"></td><td><b>13.</b> 1 or more rounds of review among teammates</td><td>Required</td><td>Inside a merged pull request: <code>&lt;teammate&gt; approved these changes</code>, with one sentence.</td><td>Lab PART 2 step 2</td></tr>
+            <tr><td><input type="checkbox" aria-label="Row 12 done"></td><td><b>12.</b> 1 or more pull requests per member <span class="who">Each member</span></td><td>Required</td><td>Each member has one own feature pull request with <b>Merged</b>. The PM's plan pull request does not count for this row.</td><td>Lab PART 1, PART 2</td></tr>
+            <tr><td><input type="checkbox" aria-label="Row 13 done"></td><td><b>13.</b> 1 or more rounds of review among teammates <span class="who">Each member</span></td><td>Required</td><td>Inside a merged pull request: <code>&lt;teammate&gt; approved these changes</code>, with one sentence.</td><td>Lab PART 2 step 2</td></tr>
+            <tr class="grp"><td colspan="5">Tests · rows 14 and 15</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 14 done"></td><td><b>14.</b> Execution results or a manual test table</td><td>Required</td><td>Already in the template. <code>docs/manual-test-table.md</code>: rows 1 to 5 have <b>What actually happened</b>.</td><td>Lab PART 3 steps 2 and 3</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 15 done"></td><td><b>15.</b> Automated tests (<code>pytest</code>)</td><td>Recommended</td><td>Already in the template. <code>3 passed</code> under <b>Automated tests</b> in the test table.</td><td>Lab PART 1 (Process), PART 3 step 3</td></tr>
+            <tr class="grp"><td colspan="5">Optional · row 16</td></tr>
             <tr><td><input type="checkbox" aria-label="Row 16 done"></td><td><b>16.</b> Release or tag</td><td>Optional</td><td>Not needed.</td><td>—</td></tr>
           </tbody>
         </table>
@@ -1618,7 +1625,7 @@ not the answer.
         <span class="k">Do</span><div class="v"><ol class="do"><li>Open the link below. It opens a new issue with the form <b>My contribution</b>.</li><li>Title: after <code>[Final]</code>, type your student ID and your name.</li><li>Under <b>My pull request</b>: paste the link to one of your own feature pull requests (not the plan pull request) in your team repository. Your pull request must be merged by the deadline. Not merged yet? Paste the link now, and get it merged before the deadline.</li><li>Under <b>Three answers about one change in that pull request</b>: answer the three questions about one change.</li><li>Under <b>One library and its license</b>: the library name, the license name, and one line: what this license asks of you.</li><li>Click <b>Create</b>.</li></ol>
           <p class="why">No pull request yet? Do part 2 (the form) now. Open this issue after you open your pull request, before the deadline.</p></div>
         <span class="k">Copy</span><div class="v"><pre data-kind="url"><code>https://github.com/OSS-202602-ISS/practice-pr/issues/new?template=my-contribution.md</code></pre>
-<pre data-kind="edit"><code>[Final] 20260000 Ada Lee</code></pre>
+<pre data-kind="edit" data-label="Title example: use your own ID and name"><code>[Final] 20260000 Ada Lee</code></pre>
           <p class="why"><b>Check:</b> the title has your own student ID and name. Your pull request link looks like <code>https://github.com/OSS-202602-ISS/team-c-project/pull/999</code>.</p>
           <p class="lbl">The three questions:</p>
           <ul>
@@ -1626,11 +1633,10 @@ not the answer.
             <li><b>Why is it there?</b> Why this way, and not another way.</li>
             <li><b>How did you check it?</b> The command you ran, and what you saw.</li>
           </ul>
-          <p class="why">Points: the pull request link 1, the three answers 4, the license line 1. Help for the license line: <code>THIRD_PARTY.md</code> of your team, section <b>What each license asks of you</b>. Write it in your own words. Two students with the same text: both get Partial.</p></div>
+          <ul class="notes"><li><b>Points</b> — the pull request link 1, the three answers 4, the license line 1.</li><li><b>License help</b> — <code>THIRD_PARTY.md</code> of your team, section <b>What each license asks of you</b>.</li><li><b>Own words</b> — Write the license line and the three answers in your own words. Two students with the same text: both get Partial.</li></ul></div>
         <span class="k see">You should see</span><div class="v">Your new issue in practice-pr, with your title and the three headings filled in.</div>
         <span class="k ifnot">If not</span><div class="v"><ul>
           <li>The form opens without the three headings? Check the link: it ends with <code>template=my-contribution.md</code>.</li>
-          <li>Your pull request must be merged by the deadline. Not merged yet? Paste the link now, and get it merged before the deadline.</li>
         </ul></div>
       </div>
 
